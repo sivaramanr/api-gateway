@@ -1,0 +1,23 @@
+spring:
+  profiles:
+    active: @spring.profiles.active@
+  application:
+    name: "api-gateway"
+  config:
+    import: "classpath:application.genericmodel.yml"
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+        - AddResponseHeader=Access-Control-Allow-Origin, *
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: genericmodel
+          uri: lb://generic-model/
+          predicates:
+            - Path=/genericmodel/**

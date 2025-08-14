@@ -1,0 +1,16 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-issuer-uri: https://amruthaauth.cookerp.com/realms/COOKPLAN
+          jwk-set-uri: https://amruthaauth.cookerp.com/realms/COOKPLAN/protocol/openid-connect/certs
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        register: true
+      config:
+        enabled: false
+      token: "411dd907-6861-e22e-0245-5fed09c6c990"

@@ -1,0 +1,20 @@
+io:
+  github:
+    sivaramanr:
+      apigateway:
+        resources:
+          - id: genericmodel
+            method: GET
+            roles:
+              - genericmodel_admin
+              - genericmodel_read
+          - id: genericmodel
+            method: POST
+            roles:
+              - genericmodel_admin
+              - genericmodel_write
+          - id: genericmodel
+            method: DELETE
+            roles:
+              - genericmodel_admin
+              - genericmodel_delete

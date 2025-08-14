@@ -1,0 +1,16 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-issuer-uri: https://<keycloak_hostname>/realms/<realm_name>
+          jwk-set-uri: https://<keycloak_hostname>/realms/<realm_name>/protocol/openid-connect/certs
+  cloud:
+    consul:
+      host: <consul_hostname>
+      port: <consul_port>
+      discovery:
+        register: true
+      config:
+        enabled: false
+      token: "<CONSUL_TOKEN>"
